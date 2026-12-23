@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudLens | Painel executivo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f2;color:#193536;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1440px;margin:auto;padding:30px 35px 24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b9cacc;padding-bottom:17px}
+.brand{font-size:32px;font-weight:800;letter-spacing:-1.6px;color:#12484e}.brand span{font-weight:500;color:#638082}.sub{color:#4b6768;font-size:14px}
+.pill{font-size:12px;background:#d8eae6;color:#134f51;border:1px solid #b4d4cd;border-radius:30px;padding:9px 15px;font-weight:650}
+h1{font-size:33px;letter-spacing:-.8px;margin:22px 0 4px;line-height:1.15}p{margin:0;color:#476264;line-height:1.5}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.card,.panel{border:1px solid #d0dedb;border-radius:13px;background:#fff;box-shadow:0 2px 6px #163c4210}
+.card{padding:18px 20px}.label{font-size:13px;font-weight:650;color:#567474}.value{font-size:38px;line-height:1.3;font-weight:750;color:#125c60;letter-spacing:-1.6px}.detail{font-size:12.5px;color:#537071}
+.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.panel{padding:18px 21px}.panel h2{font-size:17px;letter-spacing:-.25px;margin:0 0 4px}.panel p{font-size:13px}
+.stack{display:flex;height:21px;margin:16px 0 12px;background:#e6eded;border-radius:7px;overflow:hidden}
+.stack span{display:inline-block;height:100%}.good{background:#17817b}.bad{background:#d18a45}
+.legend{display:flex;justify-content:space-between;font-size:13px;font-weight:650;gap:8px}.legend span{color:#4a686a}.legend b{color:#193536}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
+.hr{height:1px;background:#dce8e7;margin:15px 0}.cvrow{display:grid;grid-template-columns:150px 1fr 49px;align-items:center;gap:10px;margin:11px 0;font-size:13px}.rail{height:15px;background:#edf2f2;border-radius:4px;overflow:hidden}.rail div{height:100%;border-radius:4px;background:#17817b}.rail div.alt{background:#9dafb0}
+.callout{background:#e1efeb;border-left:4px solid #17817b;border-radius:6px;padding:10px 13px;margin-top:14px;font-size:13px;color:#244c4b}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.selector{display:flex;align-items:center;gap:12px;margin:14px 0}
+select{background:#f3f8f7;border:1px solid #a6bdbb;border-radius:8px;font-size:14px;padding:8px 12px;color:#184e51;min-width:120px}
+.sim{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sim div{background:#f1f6f5;border-radius:8px;padding:12px}.sim strong{display:block;font-size:23px;color:#12696c}.sim small{font-size:12px;color:#4a6666}
+footer{color:#657b7c;font-size:12px;margin:18px 0 0;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:800px){main{padding:20px}.deck{grid-template-columns:1fr 1fr}.columns,.bottom{grid-template-columns:1fr}header{align-items:flex-start}.pill{max-width:180px}.value{font-size:29px}h1{font-size:27px}}
+</style></head><body><main>
+<header><div><div class="brand">FraudLens <span>/ dados &amp; decisão</span></div><div class="sub">Projeto de parceria EBAC × Semantix · avaliação histórica</div></div><div class="pill">TESTE CRONOLÓGICO · 36–48 h</div></header>
+<h1>Priorizar a revisão, sem bloquear automaticamente</h1><p>Gradient Boosting selecionado por validação temporal; 92.198 transações posteriores ao treino. Limiar definido somente na validação.</p>
+<section class="deck">
+<div class="card"><div class="label">Fraudes recuperadas</div><div class="value">85,09%</div><div class="detail">97 de 114 fraudes no teste</div></div>
+<div class="card"><div class="label">Volume encaminhado</div><div class="value">0,87%</div><div class="detail">799 de 92.198 transações</div></div>
+<div class="card"><div class="label">Precisão dos alertas</div><div class="value">12,14%</div><div class="detail">97 de 799 alertas eram fraude</div></div>
+<div class="card"><div class="label">Average Precision</div><div class="value">0,7925</div><div class="detail">Referência sem alertas: 0,0012</div></div>
+</section>
+<section class="columns">
+<div class="panel"><h2>Recuperação das fraudes reais</h2><p>O modelo deixa risco residual: 17 fraudes não alertadas.</p>
+<div class="stack"><span class="good" style="width:85.0877%"></span><span class="bad" style="width:14.9123%"></span></div>
+<div class="legend"><span><i class="good"></i><b>97</b> recuperadas</span><span><i class="bad"></i><b>17</b> não alertadas</span></div>
+<div class="hr"></div><h2>Composição da fila de revisão</h2><p>Os falsos positivos representam esforço de revisão, não fraude confirmada.</p>
+<div class="stack"><span class="good" style="width:12.1402%"></span><span class="bad" style="width:87.8598%"></span></div>
+<div class="legend"><span><i class="good"></i><b>97</b> positivas reais</span><span><i class="bad"></i><b>702</b> falsos alertas</span></div>
+</div>
+<div class="panel"><h2>Por que este algoritmo?</h2><p>AP média em 3 folds temporais, antes do teste.</p>
+<div class="cvrow"><span>Gradient Boosting</span><div class="rail"><div style="width:79.0127%"></div></div><b>0,790</b></div>
+<div class="cvrow"><span>Regressão logística</span><div class="rail"><div class="alt" style="width:61.4086%"></div></div><b>0,614</b></div>
+<div class="hr"></div><h2>Acurácia pode mascarar o problema</h2><p>Sem alertas: 99,88% de acurácia, mas 0% de recall. Modelo final: 99,22% de acurácia e 85,09% de recall.</p>
+<div class="callout"><strong>Recomendação:</strong> usar o ranking para revisão humana e medir custo, atrito e alertas perdidos antes de um piloto.</div></div>
+</section>
+<section class="bottom">
+<div class="panel"><h2>Simule a capacidade de revisão</h2><p>Dados observados no bloco de validação (24–36 h); não altera o teste.</p>
+<div class="selector"><label for="cap">Capacidade hipotética</label><select id="cap" aria-label="Capacidade de revisão"><option value="0">0,25%</option><option value="1">0,5%</option><option value="2" selected>1%</option><option value="3">2%</option></select></div>
+<div class="sim"><div><small>Alertas</small><strong id="alerts">472</strong></div><div><small>Recall</small><strong id="recall">88,51%</strong></div><div><small>Precisão</small><strong id="precision">16,31%</strong></div></div>
+<p id="scenario" style="margin-top:12px">77 fraudes recuperadas · 395 falsos alertas</p></div>
+<div class="panel"><h2>Próximas ações</h2><p><b>1.</b> Verificar custos e capacidade real de revisão.<br><b>2.</b> Calibrar escores e validar em dados recentes.<br><b>3.</b> Monitorar prevalência, recall, precisão e deriva.<br><b>4.</b> Garantir investigação humana e registrar decisões.</p>
+<div class="callout">Limite: dados históricos de apenas dois dias de 2013; componentes PCA sem significado original. Não há validação para uso real.</div></div>
+</section><footer><span>Fonte pública: ULB / Worldline — Credit Card Fraud Detection (Kaggle). CSV EBAC, após deduplicação.</span><span>Protótipo educacional · FraudLens</span></footer>
+</main><script>const dados=[{"capacidade": 0.0025, "alertas": 118, "precisao": 0.5847457627118644, "recall": 0.7931034482758621, "fp": 49, "tp": 69, "limiar": 0.9395777947260224}, {"capacidade": 0.005, "alertas": 236, "precisao": 0.3135593220338983, "recall": 0.8505747126436781, "fp": 162, "tp": 74, "limiar": 0.7099070451916614}, {"capacidade": 0.01, "alertas": 472, "precisao": 0.163135593220339, "recall": 0.8850574712643678, "fp": 395, "tp": 77, "limiar": 0.4218793227120232}, {"capacidade": 0.02, "alertas": 945, "precisao": 0.0825396825396825, "recall": 0.896551724137931, "fp": 867, "tp": 78, "limiar": 0.2524447884769456}];const $=(id)=>document.getElementById(id);const pct=x=>(100*x).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";function atualizar(){const d=dados[+$("cap").value];$("alerts").textContent=d.alertas.toLocaleString("pt-BR");$("recall").textContent=pct(d.recall);$("precision").textContent=pct(d.precisao);$("scenario").textContent=d.tp+" fraudes recuperadas · "+d.fp+" falsos alertas"}$("cap").addEventListener("change",atualizar);atualizar();</script></body></html>

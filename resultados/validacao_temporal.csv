@@ -1,0 +1,3 @@
+modelo,AP_CV,DP,parametros
+Gradient boosting,0.7901268669134901,0.0515740960383775,"{'modelo__class_weight': 'balanced', 'modelo__max_leaf_nodes': 7}"
+Logística balanceada,0.6140864759594683,0.10359482291777156,{'modelo__C': 0.1}
